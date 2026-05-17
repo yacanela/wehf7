@@ -4,9 +4,9 @@ import org.example.exception.ArrayReadException;
 import org.example.exception.FileOperationException;
 import org.example.model.*;
 import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.SerializationFeature;
-import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
+import org.example.service.HouseJacksonService;
+import org.example.service.HouseSerializationService;
+import org.example.service.IOService;
 import org.junit.jupiter.api.*;
 import java.io.*;
 import java.time.LocalDate;
@@ -49,8 +49,6 @@ class AllTests {
         }
         f.delete();
     }
-
-    // ==================== ЗАДАНИЕ 1-4: IOService ====================
 
     @Test
     void testWriteBinary_typical() throws Exception {
@@ -328,7 +326,7 @@ class AllTests {
         }
     }
 
-    // ==================== ЗАДАНИЕ 6: HouseSerializationService ====================
+    //6
 
     private House createTestHouse() {
         Person head = new Person("Иванов", "Иван", "Иванович", LocalDate.of(1970,1,1));
@@ -397,7 +395,7 @@ class AllTests {
                 () -> HouseSerializationService.serializeHouse(original, null));
     }
 
-    // ==================== ЗАДАНИЕ 8: HouseJacksonService ====================
+    // 8
 
     private House createTestHouseForJackson() {
         Person head = new Person("Смирнов", "Алексей", "Викторович", LocalDate.of(1975,5,15));

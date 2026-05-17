@@ -1,5 +1,4 @@
-package org.example;
-package exception;
+package org.example.exception;
 
 public class FileOperationException extends Exception {
     public FileOperationException(String message) {
