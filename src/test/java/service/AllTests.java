@@ -8,9 +8,11 @@ import org.example.service.HouseJacksonService;
 import org.example.service.HouseSerializationService;
 import org.example.service.IOService;
 import org.junit.jupiter.api.*;
+
 import java.io.*;
 import java.time.LocalDate;
 import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class AllTests {
@@ -329,10 +331,10 @@ class AllTests {
     //6
 
     private House createTestHouse() {
-        Person head = new Person("Иванов", "Иван", "Иванович", LocalDate.of(1970,1,1));
+        Person head = new Person("Иванов", "Иван", "Иванович", LocalDate.of(1970, 1, 1));
         House h = new House("123:456", "ул. Ленина, 1", head);
         Flat f1 = new Flat(1, 45.5);
-        f1.addOwner(new Person("Петров", "Петр", "Петрович", LocalDate.of(1980,2,2)));
+        f1.addOwner(new Person("Петров", "Петр", "Петрович", LocalDate.of(1980, 2, 2)));
         h.addFlat(f1);
         return h;
     }
@@ -357,11 +359,11 @@ class AllTests {
 
     @Test
     void testSerializeDeserialize_multipleFlatsOwners() throws Exception {
-        Person head = new Person("Сидоров", "Сидор", "Сидорович", LocalDate.of(1965,5,5));
+        Person head = new Person("Сидоров", "Сидор", "Сидорович", LocalDate.of(1965, 5, 5));
         House house = new House("H-777", "Адрес", head);
         Flat f1 = new Flat(10, 80.0);
-        f1.addOwner(new Person("Owner1", "One", "O", LocalDate.of(1990,1,1)));
-        f1.addOwner(new Person("Owner2", "Two", "T", LocalDate.of(1991,2,2)));
+        f1.addOwner(new Person("Owner1", "One", "O", LocalDate.of(1990, 1, 1)));
+        f1.addOwner(new Person("Owner2", "Two", "T", LocalDate.of(1991, 2, 2)));
         house.addFlat(f1);
         ByteArrayOutputStream baos = new ByteArrayOutputStream();
         HouseSerializationService.serializeHouse(house, baos);
@@ -398,10 +400,10 @@ class AllTests {
     // 8
 
     private House createTestHouseForJackson() {
-        Person head = new Person("Смирнов", "Алексей", "Викторович", LocalDate.of(1975,5,15));
+        Person head = new Person("Смирнов", "Алексей", "Викторович", LocalDate.of(1975, 5, 15));
         House h = new House("ABC-001", "Невский пр., 10", head);
         Flat flat = new Flat(101, 85.3);
-        flat.addOwner(new Person("Васильева", "Елена", "Петровна", LocalDate.of(1982,8,20)));
+        flat.addOwner(new Person("Васильева", "Елена", "Петровна", LocalDate.of(1982, 8, 20)));
         h.addFlat(flat);
         return h;
     }
@@ -435,11 +437,11 @@ class AllTests {
 
     @Test
     void testToJson_houseWithManyFlats() throws Exception {
-        Person head = new Person("A", "B", "C", LocalDate.of(2000,1,1));
+        Person head = new Person("A", "B", "C", LocalDate.of(2000, 1, 1));
         House house = new House("MULTI", "Street", head);
         for (int i = 1; i <= 10; i++) {
             Flat f = new Flat(i, i * 10.0);
-            f.addOwner(new Person("Owner" + i, "Name" + i, "Patr" + i, LocalDate.of(1990,1,1)));
+            f.addOwner(new Person("Owner" + i, "Name" + i, "Patr" + i, LocalDate.of(1990, 1, 1)));
             house.addFlat(f);
         }
         String json = HouseJacksonService.houseToJson(house);

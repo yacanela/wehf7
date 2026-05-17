@@ -1,6 +1,7 @@
 package org.example.service;
 
 import org.example.model.*;
+
 import java.io.*;
 
 public class HouseSerializationService {

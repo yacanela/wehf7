@@ -2,6 +2,7 @@ package org.example.model;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
+
 import java.io.Serializable;
 import java.time.LocalDate;
 import java.util.Objects;
@@ -13,7 +14,8 @@ public class Person implements Serializable {
     private String patronymic;
     private LocalDate birthDate;
 
-    public Person() {}
+    public Person() {
+    }
 
     @JsonCreator
     public Person(@JsonProperty("lastName") String lastName,
@@ -26,15 +28,37 @@ public class Person implements Serializable {
         this.birthDate = birthDate;
     }
 
-    public String getLastName() { return lastName; }
-    public String getFirstName() { return firstName; }
-    public String getPatronymic() { return patronymic; }
-    public LocalDate getBirthDate() { return birthDate; }
+    public String getLastName() {
+        return lastName;
+    }
 
-    public void setLastName(String lastName) { this.lastName = lastName; }
-    public void setFirstName(String firstName) { this.firstName = firstName; }
-    public void setPatronymic(String patronymic) { this.patronymic = patronymic; }
-    public void setBirthDate(LocalDate birthDate) { this.birthDate = birthDate; }
+    public String getFirstName() {
+        return firstName;
+    }
+
+    public String getPatronymic() {
+        return patronymic;
+    }
+
+    public LocalDate getBirthDate() {
+        return birthDate;
+    }
+
+    public void setLastName(String lastName) {
+        this.lastName = lastName;
+    }
+
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
+    }
+
+    public void setPatronymic(String patronymic) {
+        this.patronymic = patronymic;
+    }
+
+    public void setBirthDate(LocalDate birthDate) {
+        this.birthDate = birthDate;
+    }
 
     @Override
     public boolean equals(Object o) {

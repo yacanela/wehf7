@@ -2,6 +2,7 @@ package org.example.model;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
+
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
@@ -28,16 +29,41 @@ public class House implements Serializable {
         this.flats = new ArrayList<>();
     }
 
-    public String getCadastralNumber() { return cadastralNumber; }
-    public String getAddress() { return address; }
-    public Person getHeadOfHouse() { return headOfHouse; }
-    public List<Flat> getFlats() { return new ArrayList<>(flats); }
+    public String getCadastralNumber() {
+        return cadastralNumber;
+    }
 
-    public void setCadastralNumber(String cadastralNumber) { this.cadastralNumber = cadastralNumber; }
-    public void setAddress(String address) { this.address = address; }
-    public void setHeadOfHouse(Person headOfHouse) { this.headOfHouse = headOfHouse; }
-    public void setFlats(List<Flat> flats) { this.flats = new ArrayList<>(flats); }
-    public void addFlat(Flat f) { flats.add(f); }
+    public String getAddress() {
+        return address;
+    }
+
+    public Person getHeadOfHouse() {
+        return headOfHouse;
+    }
+
+    public List<Flat> getFlats() {
+        return new ArrayList<>(flats);
+    }
+
+    public void setCadastralNumber(String cadastralNumber) {
+        this.cadastralNumber = cadastralNumber;
+    }
+
+    public void setAddress(String address) {
+        this.address = address;
+    }
+
+    public void setHeadOfHouse(Person headOfHouse) {
+        this.headOfHouse = headOfHouse;
+    }
+
+    public void setFlats(List<Flat> flats) {
+        this.flats = new ArrayList<>(flats);
+    }
+
+    public void addFlat(Flat f) {
+        flats.add(f);
+    }
 
     @Override
     public boolean equals(Object o) {

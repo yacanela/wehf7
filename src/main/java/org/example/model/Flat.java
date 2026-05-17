@@ -2,6 +2,7 @@ package org.example.model;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
+
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
@@ -31,14 +32,33 @@ public class Flat implements Serializable {
         this.owners = new ArrayList<>(owners);
     }
 
-    public int getNumber() { return number; }
-    public double getArea() { return area; }
-    public List<Person> getOwners() { return new ArrayList<>(owners); }
+    public int getNumber() {
+        return number;
+    }
 
-    public void setNumber(int number) { this.number = number; }
-    public void setArea(double area) { this.area = area; }
-    public void setOwners(List<Person> owners) { this.owners = new ArrayList<>(owners); }
-    public void addOwner(Person p) { owners.add(p); }
+    public double getArea() {
+        return area;
+    }
+
+    public List<Person> getOwners() {
+        return new ArrayList<>(owners);
+    }
+
+    public void setNumber(int number) {
+        this.number = number;
+    }
+
+    public void setArea(double area) {
+        this.area = area;
+    }
+
+    public void setOwners(List<Person> owners) {
+        this.owners = new ArrayList<>(owners);
+    }
+
+    public void addOwner(Person p) {
+        owners.add(p);
+    }
 
     @Override
     public boolean equals(Object o) {
